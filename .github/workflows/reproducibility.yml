@@ -3,13 +3,16 @@
 # refletem exatamente o que está versionado:
 #   1) uv.lock sincronizado com pyproject.toml (senão `uv sync` no CI/máquina
 #      de outro dev resolveria versões diferentes silenciosamente);
-#   2) notebooks sem outputs sujos e lintados com o mesmo Ruff do resto do
+#   2) requirements.txt (gerado por `make export`) idêntico ao exportado do
+#      uv.lock, para quem instala com pip não receber versões defasadas;
+#   3) notebooks sem outputs sujos e lintados com o mesmo Ruff do resto do
 #      código (nbstripout/nbqa já são dependências do projeto, mas não
 #      rodavam em CI até agora).
 #
-# Observação: os dados do INEP não são redistribuídos (ver reports/datasheets/);
-# são baixados por `make ingest` com cache e manifest (SHA-256). Por isso não
-# há job de reprodução completa aqui: ele exigiria ~3 GB em disco.
+# Observação: `dvc.yaml` declara o DAG do pipeline, mas o `dvc init` e o
+# remote de armazenamento são configurados por quem for reproduzir o estudo
+# (os dados não são redistribuídos — ver reports/datasheets/). Por isso não
+# há um job `dvc repro --dry` aqui: ele exigiria os dados em disco.
 # =============================================================================
 name: Reproducibility
 
@@ -37,6 +40,14 @@ jobs:
 
       - name: Falhar se uv.lock estiver desatualizado
         run: uv lock --check
+
+      - name: Falhar se requirements.txt divergir do uv.lock
+        run: |
+          uv export --no-hashes --frozen -o /tmp/requirements.expected.txt
+          diff -u -I '^#' requirements.txt /tmp/requirements.expected.txt || {
+            echo "::error::requirements.txt desatualizado. Rode 'make export' e faça commit."
+            exit 1
+          }
 
   notebooks:
     name: Notebooks limpos e lintados
