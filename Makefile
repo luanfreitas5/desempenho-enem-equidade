@@ -22,7 +22,7 @@ lock:  ## Gera/atualiza o uv.lock (commitar)
 	uv lock
 
 export:  ## Exporta requirements.txt para quem usa pip
-	uv export --no-hashes -o requirements.txt
+	uv export --no-hashes --frozen -o requirements.txt
 
 update:  ## Atualiza todas as dependências e sincroniza
 	uv lock --upgrade
