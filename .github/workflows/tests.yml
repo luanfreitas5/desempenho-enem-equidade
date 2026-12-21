@@ -35,6 +35,12 @@ jobs:
           cache-dependency-glob: "uv.lock"
           python-version: ${{ matrix.python-version }}
 
+      # O wheel do XGBoost no macOS exige o runtime OpenMP (libomp.dylib),
+      # ausente nos runners do GitHub Actions.
+      - name: Instalar OpenMP (macOS)
+        if: runner.os == 'macOS'
+        run: brew install libomp
+
       - name: Instalar dependências
         run: uv sync --dev
 
