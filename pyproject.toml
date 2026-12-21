@@ -9,7 +9,7 @@ name = "desempenho-enem-equidade"
 version = "0.1.0"
 description = "Modelo explicável da nota do ENEM por perfil socioeconômico e análise de equidade."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10, <3.15"
 license = { text = "MIT" }
 authors = [{ name = "Luan Freitas", email = "luan.mgf@gmail.com" }]
 keywords = ["enem", "inep", "equidade", "fairness", "shap", "polars", "educação"]
