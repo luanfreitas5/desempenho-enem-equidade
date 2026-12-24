@@ -5,7 +5,7 @@
 [![codecov](https://codecov.io/gh/luanfreitas5/desempenho-enem-equidade/graph/badge.svg)](https://codecov.io/gh/luanfreitas5/desempenho-enem-equidade)
 [![docs](https://github.com/luanfreitas5/desempenho-enem-equidade/actions/workflows/docs.yml/badge.svg)](https://luanfreitas5.github.io/desempenho-enem-equidade/)
 [![License](https://img.shields.io/github/license/luanfreitas5/desempenho-enem-equidade)](LICENSE)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue) <!-- = matriz do CI (tests.yml) -->
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue) <!-- = matriz do CI (tests.yml) -->
 
 > **Resultado:** o gradient boosting (XGBoost) atinge RMSE = **70,98 pontos (IC 95%: 70,62–71,31)** contra **71,59 (71,24–71,91)** da regressão linear (OLS), em 100 mil candidatos de teste do ENEM 2022–2023 (R² = 0,330). O ganho é real (*p* = 6,6·10⁻⁶) mas pequeno (0,61 ponto): o questionário socioeconômico sozinho não prevê a nota individual, mas permite **auditar** quem o modelo superestima — indígenas (+32,5 pontos de viés vs. brancos), pretos (+15,7) e alunos de escola pública (+15,0).
 
